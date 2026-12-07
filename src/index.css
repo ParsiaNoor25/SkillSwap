@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* ------------------------------------------------------------------
+   Theme tokens (used by Home / Contact / Terms / Privacy pages)
+   ------------------------------------------------------------------ */
+@theme {
+  --color-ink: #0a0620;
+  --color-cream: #fff8ef;
+
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-inter: "Inter", system-ui, sans-serif;
+
+  /* Infinite marquees on the Home page */
+  --animate-marquee-left: marquee-left 35s linear infinite;
+  --animate-marquee-right: marquee-right 40s linear infinite;
+
+  @keyframes marquee-left {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes marquee-right {
+    from { transform: translateX(-50%); }
+    to   { transform: translateX(0); }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* room for the sticky navbar */
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #20232b;
+  font-family: "DM Sans", sans-serif;
+}
+
+/* ------------------------------------------------------------------
+   Home hero "curtain" background
+   (pseudo-elements + multi-stop gradients, so it stays as plain CSS)
+   ------------------------------------------------------------------ */
+.curtain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 15%, #000 70%);
+  mask-image: linear-gradient(to bottom, transparent 15%, #000 70%);
+}
+.curtain::before,
+.curtain::after {
+  content: "";
+  position: absolute;
+  inset: 0 -20%;
+  filter: blur(5px);
+}
+.curtain::before {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(10, 6, 32, 0) 0px,
+    rgba(124, 58, 237, 0.65) 38px,
+    rgba(30, 27, 120, 0.1) 80px,
+    rgba(59, 130, 246, 0.4) 125px,
+    rgba(10, 6, 32, 0) 170px
+  );
+  animation: curtain-a 12s ease-in-out infinite alternate;
+}
+.curtain::after {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(10, 6, 32, 0) 0px,
+    rgba(168, 85, 247, 0.5) 55px,
+    rgba(10, 6, 32, 0) 110px,
+    rgba(79, 70, 229, 0.45) 175px,
+    rgba(10, 6, 32, 0) 240px
+  );
+  mix-blend-mode: screen;
+  animation: curtain-b 16s ease-in-out infinite alternate;
+}
+.curtain-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 80% 40% at 50% 100%, rgba(139, 92, 246, 0.55), transparent 70%);
+}
+@keyframes curtain-a {
+  from { transform: translateX(-50px) skewX(-2deg); }
+  to   { transform: translateX(50px) skewX(2deg); }
+}
+@keyframes curtain-b {
+  from { transform: translateX(60px) skewX(2deg); }
+  to   { transform: translateX(-60px) skewX(-2deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .curtain::before,
+  .curtain::after {
+    animation: none;
+  }
+}
